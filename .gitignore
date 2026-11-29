@@ -4,3 +4,4 @@ __pycache__/
 .env
 data/*.parquet
 data/*.csv
+.ipynb_checkpoints
