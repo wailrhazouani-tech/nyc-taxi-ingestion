@@ -1,0 +1,22 @@
+[project]
+name = "nyc-taxi-ingestion"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Wail Rhazouani", email = "wail.rhazouani@uit.ac.ma" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=3.1.1",
+    "psycopg2-binary>=2.9.13",
+    "pyarrow>=26.0.1",
+    "sqlalchemy>=2.1.9",
+]
+
+[project.scripts]
+nyc-taxi-ingestion = "nyc_taxi_ingestion:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
