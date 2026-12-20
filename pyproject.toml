@@ -1,7 +1,7 @@
 [project]
 name = "nyc-taxi-ingestion"
 version = "0.1.0"
-description = "Add your description here"
+description = "Ingest and analyze NYC Green Taxi trip data with pandas and PostgreSQL"
 readme = "README.md"
 authors = [
     { name = "Wail Rhazouani", email = "wail.rhazouani@uit.ac.ma" }
