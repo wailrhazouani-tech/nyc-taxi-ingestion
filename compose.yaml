@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:17
+    container_name: nyc-taxi-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - nyc_taxi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  pgadmin:
+    image: dpage/pgadmin4:9.20
+    container_name: nyc-taxi-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-8080}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ingest:
+    build: .
+    image: nyc-taxi-ingest
+    profiles: ["ingest"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    volumes:
+      - ./data:/data:ro
+    command:
+      - --trips-path
+      - /data/${TRIPS_FILE:-green_tripdata_2026-09.parquet}
+      - --zones-path
+      - /data/${ZONES_FILE:-taxi_zone_lookup.csv}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  nyc_taxi_pgdata:
+    name: nyc-taxi-pgdata
+  pgadmin_data:
