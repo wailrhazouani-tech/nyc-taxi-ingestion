@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+.ipynb_checkpoints/
+.vscode/
+.git/
+notebooks/
+sql/
+Dockerfile
+compose.yaml
